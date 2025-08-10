@@ -1,0 +1,56 @@
+﻿@model IEnumerable<Menu>
+
+@{
+    ViewData["Title"] = "مدیریت منوها";
+}
+
+<h1>Menu Management</h1>
+
+<p>
+    <a class="btn btn-info" asp-action="Create">Create New</a>
+</p>
+
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.MenuTitle)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Menudescription)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.MenuImage)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.MenuSort)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.MenuTitle)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Menudescription)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.MenuImage)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.MenuSort)
+                </td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.MenuId">Edit</a> |
+                    <a asp-action="Details" asp-route-id="@item.MenuId">Details</a> |
+                    <a asp-action="Delete" asp-route-id="@item.MenuId">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

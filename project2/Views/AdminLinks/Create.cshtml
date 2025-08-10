@@ -1,0 +1,53 @@
+﻿@model project2.Models.Link
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create</h1>
+
+<h4>Link</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="LinkTitle" class="control-label"></label>
+                <input asp-for="LinkTitle" class="form-control" />
+                <span asp-validation-for="LinkTitle" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="LinkDescription" class="control-label"></label>
+                <input asp-for="LinkDescription" class="form-control" />
+                <span asp-validation-for="LinkDescription" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="LinkUrl" class="control-label"></label>
+                <input asp-for="LinkUrl" class="form-control" />
+                <span asp-validation-for="LinkUrl" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="LinkView" class="control-label"></label>
+                <input asp-for="LinkView" class="form-control" />
+                <span asp-validation-for="LinkView" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="LinkdateTime" class="control-label"></label>
+                <input asp-for="LinkdateTime" class="form-control" />
+                <span asp-validation-for="LinkdateTime" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

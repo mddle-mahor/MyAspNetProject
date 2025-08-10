@@ -1,0 +1,47 @@
+﻿@model Menu
+
+@{
+    ViewData["Title"] = "ساخت منوی جدید";
+}
+
+<h1>ساخت منوی جدید</h1>
+
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="MenuTitle" class="control-label"></label>
+                <input asp-for="MenuTitle" class="form-control" />
+                <span asp-validation-for="MenuTitle" class="text-success"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Menudescription" class="control-label"></label>
+                <input asp-for="Menudescription" class="form-control" />
+                <span asp-validation-for="Menudescription" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="MenuImage" class="control-label"></label>
+                <input asp-for="MenuImage" class="form-control" />
+                <span asp-validation-for="MenuImage" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="MenuSort" class="control-label"></label>
+                <input asp-for="MenuSort" class="form-control" />
+                <span asp-validation-for="MenuSort" class="text-success badge badge-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
